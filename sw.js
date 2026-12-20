@@ -2,7 +2,7 @@
 // Network-first：有網就拎最新版（更新即刻生效），冇網先用 cache 殼。
 // 單據資料唔經呢度，係即時連 Firestore，所以永遠係最新。
 // 出新版嗰陣改 CACHE_VERSION 個數字，舊 cache 會自動清走。
-const CACHE_VERSION = "mai-dan-la-v1";
+const CACHE_VERSION = "mai-dan-la-v2";
 const CORE = [
   "./",
   "./index.html",
@@ -59,7 +59,7 @@ self.addEventListener("fetch", (event) => {
       .catch(async () => {
         const cached = await caches.match(request, { ignoreSearch: true });
         if (cached) return cached;
-        // 入房 link（?room=XXXX）離線開：俾返個殼佢。
+        // 入房／催款 link（?room=XXXX&chase=ID）離線開：俾返個殼佢。
         if (request.mode === "navigate") {
           const shell = await caches.match("./index.html");
           if (shell) return shell;

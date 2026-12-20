@@ -2,7 +2,7 @@
 // Network-first：有網就拎最新版（更新即刻生效），冇網先用 cache 殼。
 // 單據資料唔經呢度，係即時連 Firestore，所以永遠係最新。
 // 出新版嗰陣改 CACHE_VERSION 個數字，舊 cache 會自動清走。
-const CACHE_VERSION = "mai-dan-la-v4";
+const CACHE_VERSION = "mai-dan-la-v7";
 const CORE = [
   "./",
   "./index.html",
